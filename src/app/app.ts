@@ -1,14 +1,15 @@
 import { Component, signal } from '@angular/core';
-import { Navbar } from './components/navbar/navbar';
-import { Profile } from './components/profile/profile';
-import { About } from './components/about/about';
-import { Skills } from './components/skills/skills';
-import { Projects } from './components/projects/projects';
-import { Contact } from './components/contact/contact';
+import { Navbar } from './shared/navbar/navbar';
+import { Footer } from './shared/footer/footer';
+import { Hero } from './features/hero/hero';
+import { About } from './features/about/about';
+import { Skills } from './features/skills/skills';
+import { Projects } from './features/projects/projects';
+import { Contact } from './features/contact/contact';
 
 @Component({
   selector: 'app-root',
-  imports: [Navbar, Profile, About, Skills, Projects, Contact],
+  imports: [Navbar, Footer, Hero, About, Skills, Projects, Contact],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
