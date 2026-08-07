@@ -1,0 +1,12 @@
+<a [href]="href" [target]="newTab ? '_blank' : '_self'"
+   class="inline-flex items-center justify-center rounded-xl font-semibold px-6 py-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+   [class.bg-primary]="variant === 'primary'"
+   [class.text-white]="variant === 'primary'"
+   [class.hover:bg-hover]="variant === 'primary'"
+   [class.bg-secondary-background]="variant === 'secondary'"
+   [class.text-heading]="variant === 'secondary'"
+   [class.border]="variant === 'secondary'"
+   [class.border-gray-200]="variant === 'secondary'"
+   [class.hover:bg-gray-100]="variant === 'secondary'">
+  {{ text }}
+</a>
