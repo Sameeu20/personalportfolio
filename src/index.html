@@ -2,15 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Personalportfolio</title>
+  <title>Abdul Sameeu — Full Stack Software Engineer</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abdul Sameeu is a Full Stack Software Engineer in Kochi building Angular and React front ends and Java Spring Boot, gRPC and microservice back ends.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abdul Sameeu — Full Stack Software Engineer">
+  <meta property="og:description" content="Angular, React, Spring Boot, gRPC and distributed systems.">
+  <meta property="og:image" content="https://www.abdulsameeu.com/assets/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // Picks the site theme before first paint and loads only that theme's CSS and fonts.
+    // Order: ?theme=<id> in the URL, then the visitor's saved choice, then the default.
+    // Theme ids, fonts and the default must match src/app/core/themes.ts.
+    (function () {
+      var T = {
+        neon: { bg: '#07070c', f: 'family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500' },
+        sunset: { bg: '#f1ece2', f: 'family=Martian+Mono:wght@100..800&family=Mona+Sans:wdth,wght@75..125,200..900' },
+        classic: { bg: '#ffffff', f: 'family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800' }
+      };
+      var id, d = document.documentElement;
+      try {
+        var q = new URLSearchParams(location.search).get('theme');
+        if (q && T[q]) { id = q; localStorage.setItem('site-theme', q); } else { id = localStorage.getItem('site-theme'); }
+      } catch (e) {}
+      if (!T[id]) id = 'neon';
+      var bg = T[id].bg;
+      if (id === 'neon') {
+        // Neon's own light/dark mode.
+        var m = 'dark';
+        try { m = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch (e) {}
+        d.dataset.theme = m;
+        if (m === 'light') bg = '#fafafc';
+      }
+      d.dataset.siteTheme = id;
+      d.style.background = bg;
+      function link(href, theme) {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = href;
+        if (theme) {
+          l.setAttribute('data-site-css', theme);
+          l.setAttribute('blocking', 'render');
+          l.onload = function () { l.setAttribute('data-loaded', '1'); };
+        }
+        document.head.appendChild(l);
+      }
+      link('https://fonts.googleapis.com/css2?' + T[id].f + '&display=swap');
+      link(id + '.css', id);
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>
+  <noscript>Abdul Sameeu — Full Stack Software Engineer. Email: abdulsameeu9@gmail.com · LinkedIn: https://www.linkedin.com/in/abdulsameeu/</noscript>
 </body>
 </html>
