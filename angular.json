@@ -26,21 +26,36 @@
               }
             ],
             "styles": [
-              "src/styles.css"
-            ]
+              {
+                "input": "src/styles/neon.scss",
+                "bundleName": "neon",
+                "inject": false
+              },
+              {
+                "input": "src/styles/sunset.scss",
+                "bundleName": "sunset",
+                "inject": false
+              },
+              {
+                "input": "src/styles/classic.css",
+                "bundleName": "classic",
+                "inject": false
+              }
+            ],
+            "inlineStyleLanguage": "scss"
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "300kB",
+                  "maximumError": "600kB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "8kB",
+                  "maximumError": "16kB"
                 }
               ],
               "outputHashing": "all"

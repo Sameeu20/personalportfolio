@@ -1,59 +1,31 @@
-# Personalportfolio
+# abdulsameeu.com
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+One Angular app, three portfolio designs. A floating toggle (bottom right) switches the whole site between them.
 
-## Development server
+| Theme | Look |
+| --- | --- |
+| **Neon** (default) | Dark, motion-rich and interactive |
+| **Sunset** | Painted, a day passing as you scroll |
+| **Classic** | Clean, light and minimal (Tailwind) |
 
-To start a local development server, run:
+Link to a theme directly with `?theme=neon`, `?theme=sunset` or `?theme=classic`. A visitor's choice is remembered.
 
-```bash
-ng serve
-```
+## Editing content
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+All text, links, skills, projects and experience live in **`src/app/core/content.ts`**. Every theme reads from it.
 
-## Code scaffolding
+## How it stays fast
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Each theme is a lazily loaded chunk (`src/app/themes/<id>`), and its global stylesheet is a separate, non-injected bundle (`<id>.css`, see `angular.json`). Visitors download only the theme they see.
+- A small script in `src/index.html` picks the theme before first paint, so there is no flash of the wrong design, and loads only that theme's fonts.
+- Hovering a theme in the toggle prefetches it, so switching is instant. Switching keeps your place on the page.
 
-```bash
-ng generate component component-name
-```
+To change the default theme, update `DEFAULT_THEME` in `src/app/core/themes.ts` and the fallback in the `index.html` script.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Develop
 
 ```bash
-ng build
+npm install
+npm start        # http://localhost:4200
+npm run build    # dist/personalportfolio/browser
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
