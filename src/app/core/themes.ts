@@ -24,10 +24,10 @@ export const THEMES: Record<SiteThemeId, SiteTheme> = {
   neon: {
     id: 'neon',
     label: 'Neon',
-    description: 'Neon-sign red, big type, work first',
-    swatch: ['#ff4a1c', '#170d0a'],
+    description: 'Dark, motion-rich and interactive',
+    swatch: ['#7c6cff', '#22d3ee'],
     fonts:
-      'https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800&family=Hanken+Grotesk:wght@400;600&display=swap',
+      'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap',
     load: () => import('../themes/neon/neon-theme').then((m) => m.NeonTheme),
   },
   sunset: {

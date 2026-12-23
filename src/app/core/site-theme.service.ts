@@ -11,12 +11,18 @@ const STORAGE_KEY = 'site-theme';
 export class SiteThemeService {
   private readonly appRef = inject(ApplicationRef);
   private readonly root = document.documentElement;
+  private switched = false;
   private busy = false;
 
   /** Resolved by the boot script in index.html (URL ?theme=, saved choice, or default). */
   readonly active = signal<SiteThemeId>(this.initial());
   readonly component = signal<Type<unknown> | null>(null);
   readonly pending = signal<SiteThemeId | null>(null);
+
+  /** True until the visitor switches theme for the first time. */
+  isFirstRender(): boolean {
+    return !this.switched;
+  }
 
   async init(): Promise<void> {
     const theme = THEMES[this.active()];
@@ -53,6 +59,7 @@ export class SiteThemeService {
       const anchor = this.currentSection();
 
       const apply = () => {
+        this.switched = true;
         this.active.set(id);
         this.component.set(cmp);
         this.root.dataset['siteTheme'] = id;
