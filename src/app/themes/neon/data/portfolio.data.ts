@@ -1,47 +1,58 @@
 // Neon theme view of the shared content (src/app/core/content.ts).
 import {
-  ABOUT as PARAGRAPHS,
   EXPERIENCE,
-  PILLARS,
-  PROFILE as BASE,
+  PROFILE,
   PROJECTS as ALL_PROJECTS,
   SECURITY_SKILLS,
   SKILLS as GROUPS,
-  STATS,
 } from '../../../core/content';
 
-export { EXPERIENCE };
-export type { Job } from '../../../core/content';
+export { EXPERIENCE, PROFILE };
 
 export interface Project {
   title: string;
   blurb: string;
   image: string;
-  tags: string[];
-  github?: string;
+  stack: string[];
   live?: string;
-  accent: string;
 }
 
-export const PROFILE = { ...BASE, title: BASE.role };
-
-export const ABOUT = {
-  paragraphs: PARAGRAPHS,
-  stats: STATS,
-  pillars: PILLARS.map((p) => (p.title === 'Performance Optimization' ? { ...p, title: 'Performance' } : p)),
+/** Neon names the real client and describes the site in one line. Keyed by the shared project title, lead project first. */
+const NEON_PROJECTS: Record<string, Partial<Project>> = {
+  'Curtain & Upholstery Portfolio': {
+    title: 'Babylon Curtain Trading',
+    blurb: 'The website of a curtain, sofa and carpet supplier in the UAE.',
+    image: 'assets/project-screenshots/babylon-wide.webp',
+    stack: ['React', 'Vite', 'Tailwind CSS'],
+  },
+  'WellNex Fitness E-Commerce': {
+    title: 'WellNex',
+    blurb:
+      'An online shop for gym equipment, with a product catalogue, a cart and an OpenAI chatbot. Built at TZET, the company I co-founded.',
+    image: 'assets/project-screenshots/wellnex-wide.webp',
+    stack: ['Next.js', 'Node', 'Express', 'MongoDB', 'OpenAI API'],
+  },
+  'Travel Booking Website': {
+    title: 'Fazè Holidayz',
+    blurb:
+      'Holiday packages for Kerala, Lakshadweep, the Andamans and beyond, each with its own page.',
+    image: 'assets/project-screenshots/faze-wide.webp',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+  },
 };
 
-export const SKILLS = [...GROUPS, SECURITY_SKILLS].map((g) => ({
-  group: g.name === 'Database' ? 'Data' : g.name,
-  items: g.items,
-}));
+const order = Object.keys(NEON_PROJECTS);
+const rank = (title: string) => (order.includes(title) ? order.indexOf(title) : order.length);
 
-export const PROJECTS: Project[] = ALL_PROJECTS.map((p) => ({
-  title: p.title,
-  blurb: p.blurb,
-  image: p.image,
-  tags: p.stack,
-  github: p.github,
-  live: p.live,
-  accent: p.accent,
-}));
+export const PROJECTS: Project[] = [...ALL_PROJECTS]
+  .sort((a, b) => rank(a.title) - rank(b.title))
+  .map((p) => ({
+    title: p.title,
+    blurb: p.blurb,
+    image: p.image,
+    stack: p.stack,
+    ...NEON_PROJECTS[p.title],
+    live: p.live,
+  }));
+
+export const SKILLS = [...GROUPS, SECURITY_SKILLS];

@@ -21,7 +21,7 @@
     // Theme ids, fonts and the default must match src/app/core/themes.ts.
     (function () {
       var T = {
-        neon: { bg: '#07070c', f: 'family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500' },
+        neon: { bg: '#ff4a1c', f: 'family=Saira+Extra+Condensed:wght@800&family=Hanken+Grotesk:wght@400;600' },
         sunset: { bg: '#f1ece2', f: 'family=Martian+Mono:wght@100..800&family=Mona+Sans:wdth,wght@75..125,200..900' },
         classic: { bg: '#ffffff', f: 'family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800' }
       };
@@ -31,16 +31,14 @@
         if (q && T[q]) { id = q; localStorage.setItem('site-theme', q); } else { id = localStorage.getItem('site-theme'); }
       } catch (e) {}
       if (!T[id]) id = 'neon';
-      var bg = T[id].bg;
       if (id === 'neon') {
         // Neon's own light/dark mode.
         var m = 'dark';
         try { m = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch (e) {}
         d.dataset.theme = m;
-        if (m === 'light') bg = '#fafafc';
       }
       d.dataset.siteTheme = id;
-      d.style.background = bg;
+      d.style.background = T[id].bg;
       function link(href, theme) {
         var l = document.createElement('link');
         l.rel = 'stylesheet';

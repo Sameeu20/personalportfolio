@@ -9,8 +9,6 @@ export interface Project {
   stack: string[];
   github?: string;
   live?: string;
-  /** Accent used by the Neon theme. */
-  accent: string;
   /** Sky / mid / ground colours used by the Sunset theme's painted card art. */
   palette: [string, string, string];
 }
@@ -35,12 +33,9 @@ export const PROFILE = {
   lastName: 'Sameeu',
   initials: 'AS',
   role: 'Full Stack Software Engineer',
-  roles: ['Full Stack Engineer', 'Spring Boot Developer', 'Angular Developer', 'Distributed Systems Builder'],
   location: 'Kochi, Kerala, India',
   intro:
     'A passionate tech enthusiast specialized in building modern web applications, distributed systems, and scalable backend services.',
-  tagline:
-    'I build modern web applications, distributed systems and scalable backend services, from Angular front ends to Spring Boot microservices.',
   email: 'abdulsameeu9@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abdulsameeu/',
   github: 'https://github.com/Sameeu20',
@@ -67,12 +62,6 @@ export const PILLARS = [
     title: 'Secure Engineering',
     text: 'Building secure applications with OAuth2, JWT, OIDC, mTLS, and enterprise security best practices.',
   },
-];
-
-export const STATS = [
-  { value: 3, suffix: '+', label: 'Years building software' },
-  { value: 3, suffix: '', label: 'Featured projects' },
-  { value: 15, suffix: '+', label: 'Technologies in daily use' },
 ];
 
 export const SKILLS: SkillGroup[] = [
@@ -128,7 +117,6 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     github: 'https://github.com/Sameeu20/explore-journey-showcase',
     live: 'https://explore-journey-showcase.vercel.app/',
-    accent: '#22d3ee',
     palette: ['#8e86c0', '#f2d39b', '#1e5141'],
   },
   {
@@ -138,7 +126,6 @@ export const PROJECTS: Project[] = [
     image: 'assets/project-screenshots/curtain-uppholstery.jpg',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Redux'],
     live: 'https://babylon-git-master-sameeu20s-projects.vercel.app/',
-    accent: '#f59e0b',
     palette: ['#f3e7cf', '#d9998b', '#b4532a'],
   },
   {
@@ -147,7 +134,6 @@ export const PROJECTS: Project[] = [
     blurb: 'A fitness e-commerce platform with product catalog, cart and an OpenAI chatbot assistant.',
     image: 'assets/project-screenshots/wellnex.jpg',
     stack: ['Next.js', 'Node', 'Express', 'MongoDB'],
-    accent: '#a3e635',
     palette: ['#a6b96c', '#fbb927', '#113d2e'],
   },
 ];

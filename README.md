@@ -4,7 +4,7 @@ One Angular app, three portfolio designs. A floating toggle (bottom right) switc
 
 | Theme | Look |
 | --- | --- |
-| **Neon** (default) | Dark, motion-rich and interactive |
+| **Neon** (default) | Neon-sign red, big type, work first |
 | **Sunset** | Painted, a day passing as you scroll |
 | **Classic** | Clean, light and minimal (Tailwind) |
 
@@ -12,7 +12,7 @@ Link to a theme directly with `?theme=neon`, `?theme=sunset` or `?theme=classic`
 
 ## Editing content
 
-All text, links, skills, projects and experience live in **`src/app/core/content.ts`**. Every theme reads from it.
+All text, links, skills, projects and experience live in **`src/app/core/content.ts`**. Every theme reads from it. Neon rewrites the project blurbs and crops in `src/app/themes/neon/data/portfolio.data.ts`.
 
 ## How it stays fast
 
